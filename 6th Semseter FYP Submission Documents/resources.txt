@@ -1,0 +1,73 @@
+Project Idea:
+
+“I want to build a machine learning system that detects road accidents automatically using traffic camera images or video frames and immediately sends alerts to ambulance services to reduce emergency response time.”
+
+Key Points (Optional for discussion):
+
+Works with existing traffic cameras
+
+Uses CNN (Convolutional Neural Network) to classify accident vs normal traffic
+
+Can be tested on images first, then on video frames
+
+Sends location and alert information automatically
+
+RESOURCES BELOW
+
+https://chatgpt.com/c/699f2042-38f4-8321-8587-a6d6f6ba4a63 (chat)
+data set's
+0. (search) https://www.kaggle.com/search?q=road+accident+detection+images+in%3Adatasets
+
+
+1. https://www.kaggle.com/code/sarazahran1/real-time-accident-detection-and-traffic-analysis
+2. https://www.kaggle.com/datasets/marslanarshad/car-accidents-and-deformation-datasetannotated
+
+3. https://www.kaggle.com/datasets/amedeograndi/accidents-detection-dataset 
+4. https://www.kaggle.com/code/poojatelavane/road-traffic-accident-severity-prediction
+
+
+============================
+
+https://chatgpt.com/share/699f2695-fbb0-800e-8cc4-a32f42b0d526(chat)
+https://www.kaggle.com/search?q=cnn+accident+detection+in%3Anotebooks (search)
+
+
+1. https://www.kaggle.com/code/fahaddalwai/cnn-accident-detection-91-accuracy
+2. https://www.kaggle.com/code/vanvalkenberg/cnn-for-accident-detection-83-val-accuracy/notebook
+3. https://www.kaggle.com/code/armanzhalgasbayev/pytorch-cnn-accident-detection-from-cctv-footage/notebook
+4. https://www.kaggle.com/code/ardava/accident-detection-from-cctv-footage-using-cnn/input
+5. https://www.kaggle.com/code/priyanshut/cnn-accident-detection-91-accuracy
+
+
+
+
+Video Datasets
+
+DoTA (Detection of Traffic Anomaly Dataset) – Video dataset for accident detection
+https://github.com/pyf98/Traffic-Accident-Detection
+
+CarCrashDataset (Dashcam Videos) – Real accident + normal driving videos
+https://github.com/Cogito2012/CarCrashDataset
+
+IITH Accident Dataset (CCTV) – Real CCTV accident videos
+https://sites.google.com/site/dineshsinghindian/iith_accident-dataset
+
+Real-Time Traffic Video Dataset – Normal traffic videos (can combine with accident videos)
+https://unidata.pro/datasets/real-time-traffic-and-environmental-video-dataset/
+
+Nexdata 63k Traffic Accident Videos (Paid / Large Dataset)
+https://www.juheapi.com/datasets/nexdata-63503-traffic-accident-videos-data
+
+Video Models (Training / Detection)
+
+Traffic Accident Detection (PyTorch, CNN + LSTM, Video Training)
+https://github.com/pyf98/Traffic-Accident-Detection
+
+Accident Detection System (CCTV + Video Classifier, CNN)
+https://github.com/krishrustagi/Accident-Detection-System
+
+Car-Crash-Detection (YOLOv3 + Tracking + Motion Logic)
+https://github.com/kircova/Car-Crash-Detection
+
+Roboflow YOLOv8 Accident Detection Model (Image/Video Frames)
+https://universe.roboflow.com/roadsight/accident-detection-model-7ablu
