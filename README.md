@@ -124,7 +124,7 @@ python app.py
 
 <div align="center">
 
-**Built by Muhammad Abu Bakar, Daniyal & team** · Final Year Project, University of Lahore
+**Built by Mian Daniyal Hassan , Muhammad Abu Bakar & team** · Final Year Project, University of Lahore
 *Supervisor: Sir Majid Hussain*
 
 ⭐ Star this repo if you believe every second matters after a crash.
