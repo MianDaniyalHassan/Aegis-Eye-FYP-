@@ -1,17 +1,20 @@
 """
 Step 4 — Digital Blackbox (F4)
 Dumps the rolling buffer to an MP4 file when accident detected.
-Gives you a 10-second pre-crash clip automatically.
+Uses FFmpeg (bundled via imageio-ffmpeg) for H.264 encoding.
 """
 
-import cv2
+import subprocess
 import os
 from datetime import datetime
+from imageio_ffmpeg import get_ffmpeg_exe
+
+FFMPEG = get_ffmpeg_exe()
 
 
 def save_blackbox_clip(frames: list, output_dir: str = "clips/", fps: int = 30) -> str:
     """
-    Saves a list of frames to an MP4 video file.
+    Saves a list of frames to an H.264 MP4 video file.
 
     Args:
         frames: list of numpy array frames from the buffer
@@ -30,15 +33,31 @@ def save_blackbox_clip(frames: list, output_dir: str = "clips/", fps: int = 30) 
         return ""
 
     h, w = frames[0].shape[:2]
-    writer = cv2.VideoWriter(
-        filename,
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps,
-        (w, h),
+
+    proc = subprocess.Popen(
+        [
+            FFMPEG, "-y",
+            "-f", "rawvideo",
+            "-vcodec", "rawvideo",
+            "-pix_fmt", "bgr24",
+            "-s", f"{w}x{h}",
+            "-r", str(fps),
+            "-i", "-",
+            "-c:v", "libx264",
+            "-preset", "fast",
+            "-pix_fmt", "yuv420p",
+            "-movflags", "+faststart",
+            filename,
+        ],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
     )
 
     for frame in frames:
-        writer.write(frame)
+        proc.stdin.write(frame.tobytes())
 
-    writer.release()
+    proc.stdin.close()
+    proc.wait()
+
     return filename
