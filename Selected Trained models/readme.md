@@ -1,8 +1,11 @@
 # AegisEye — Model Comparison & FYP Recommendation
 
-> **Project:** AegisEye — Real-Time Road Accident Detection & Alert System  
-> **Team:** Muhammad Abu Bakar, Daniyal & Team  
-> **Supervisor:** Sir Majid Hussain — University of Lahore  
+> **Project:** AegisEye — Real-Time Road Accident Detection & Alert System
+> 
+> **Team:** Mian Daniyal Hassan , Muhammad Abu Bakar & Hammad
+> 
+> **Supervisor:** Sir Majid Hussain — University of Lahore
+> 
 > **Date:** 19 July 2026
 
 ---
