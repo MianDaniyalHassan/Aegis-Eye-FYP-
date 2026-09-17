@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net" modified="2026-09-17T00:00:00.000Z" agent="Codex" version="24.7.17"><diagram id="chapter4_3_class_module" name="chapter4_3_class_module"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="fb" value="FrameBuffer
+- buffer: deque
++ __init__(max_seconds, fps)
++ add(frame)
++ get_frames()
++ __len__()" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="60" y="100" width="300" height="180" as="geometry"/></mxCell><mxCell id="pam" value="PlaybackAlertManager
+- video_paths: list
+- events: dict
+- freq: dict
+- alert_managers: list
++ check_frame(index, frame_num)
++ fire_alert(index, frame_num)
++ extract_frames(...)
++ get_active_alerts()" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="520" y="100" width="320" height="220" as="geometry"/></mxCell><mxCell id="gui" value="CameraSetupGUI
+- source_type_var
+- id_var
+- lat_var
++ test_connection()
++ on_save()" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="1050" y="100" width="280" height="180" as="geometry"/></mxCell><mxCell id="det" value="Vehicle_Detector
+run_detection()
+reader / inference / display threads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="220" y="480" width="280" height="100" as="geometry"/></mxCell><mxCell id="sev" value="Severity_Estimator
+compute_severity(motion_spike,
+accident_conf, motion_mag, vehicle_bonus)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="600" y="480" width="320" height="110" as="geometry"/></mxCell><mxCell id="cls" value="Vehicle_Classifier
+classify_vehicle(frame)
+scan_buffer()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="1080" y="480" width="260" height="100" as="geometry"/></mxCell><mxCell id="e1" value="drives playback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="fb" target="det"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" value="calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="pam" target="sev"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" value="saves camera locations" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="gui" target="pam"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e4" value="calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="det" target="sev"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e5" value="calls" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="sev" target="cls"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>

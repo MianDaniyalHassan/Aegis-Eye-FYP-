@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-09-17T00:00:00.000Z" agent="Codex" version="24.7.17"><diagram id="chapter4_2_entity_relationship" name="chapter4_2_entity_relationship"><mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="900" math="0" shadow="0"><root><mxCell id="0"/><mxCell id="1" parent="0"/><mxCell id="cam" value="Camera
+PK camera_id
+name
+location
+gps_lat / gps_long
+address
+google_maps_url" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="60" y="160" width="250" height="180" as="geometry"/></mxCell><mxCell id="inc" value="Incident (event)
+PK incident_id
+camera_id (FK)
+timestamp
+confidence
+severity
+vehicles
+clip_path
+report_path" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="500" y="150" width="280" height="220" as="geometry"/></mxCell><mxCell id="veh" value="VehicleDetection
+PK vehicle_id
+incident_id (FK)
+vehicle_type
+confidence" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="1040" y="130" width="250" height="150" as="geometry"/></mxCell><mxCell id="sev" value="SeverityBreakdown
+incident_id (FK)
+motion_spike
+accident_confidence
+motion_magnitude
+vehicle_bonus
+weighted_score" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="500" y="500" width="280" height="180" as="geometry"/></mxCell><mxCell id="clip" value="BlackboxClip
+incident_id (FK)
+file_path (.mp4)
+duration" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="60" y="520" width="250" height="130" as="geometry"/></mxCell><mxCell id="rep" value="PDFReport
+incident_id (FK)
+file_path (.pdf)
+generated_at" style="shape=table;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="1040" y="530" width="250" height="130" as="geometry"/></mxCell><mxCell id="e1" value="records" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="cam" target="inc"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e2" value="involves" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="inc" target="veh"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e3" value="has" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="inc" target="sev"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e4" value="saved as" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="inc" target="clip"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="e5" value="documented by" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;" edge="1" parent="1" source="inc" target="rep"><mxGeometry relative="1" as="geometry"/></mxCell></root></mxGraphModel></diagram></mxfile>
